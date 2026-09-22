@@ -7,7 +7,7 @@
     "types": ["vite/client"],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
-    "baseurl": ".",
+    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     },
