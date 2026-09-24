@@ -1,0 +1,7 @@
+services:
+  frontend:
+    container_name: 'fontur-frontend'
+    build:
+      context: .
+    ports:
+      - "8080:8080"
