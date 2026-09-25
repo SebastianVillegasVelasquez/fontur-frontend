@@ -2,16 +2,19 @@ import type {ChatMessageProps} from "@/shared/types/chat.ts";
 import type {JSX} from "react";
 
 export function ChatBubble({role, content}: ChatMessageProps): JSX.Element {
+
     return role === 'user'
-    ? <UserMessage content={content}/>
-    : <AssistantMessage content={content}/>
+        ? <UserMessage content={content}/>
+        : <AssistantMessage content={content}/>
+
+
 }
 
-function UserMessage({content} : {content: string}){
+function UserMessage({content}: { content: string }) {
     return (
         <div className="flex justify-end pt-4 pb-4">
             <div
-                className="max-w-[80%] border-4 border-[#ffc524]  p-4 rounded-2xl bg-[#ffe9bd] text-black ">
+                className="max-w-[80%] border-3 border-[#ffc524]  p-4 rounded-2xl bg-[#ffe9bd] text-black ">
                 <p>
                     {content}
                 </p>
@@ -23,7 +26,8 @@ function UserMessage({content} : {content: string}){
         </div>
     )
 }
-function AssistantMessage({content}: {content: string}){
+
+function AssistantMessage({content}: { content: string }) {
     return (
         <div className="flex justify-start">
             <div

@@ -1,3 +1,4 @@
+import type {KeyboardEvent} from "react";
 import {useRef, useState} from "react";
 import type {ChatMessageProps} from '@/shared/types/chat.ts'
 import {MdSend} from "react-icons/md";
@@ -8,32 +9,36 @@ import {useChatController} from "@/shared/hooks/useChatController.ts";
 function ConversationalChatView() {
     const [userInput, setUserInput] = useState<string>("")
 
-    const {messages, sendMessage, isLoading, updateIsLoading} = useChatController("/api/v1/mock")
+    const {messages, sendMessage, isLoading} = useChatController("/api/v1/rag")
 
-    const handleSendInput = (): void => {
+    const handleSendInput = async (): Promise<void> => {
 
         if (userInput.toString().trim() === "") {
             return;
         }
 
+        const inputText = userInput
+        setUserInput("")
+
         try {
             // Mock to POST data
-            sendMessage(userInput)
+            await sendMessage(inputText)
 
-            setUserInput("")
         } catch (error) {
             console.log(error)
         }
     }
 
-    const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    const handleKeyDown = async (event: KeyboardEvent<HTMLInputElement>) => {
         if (event.key === 'Enter') {
             console.log("Presione enter!")
-            handleSendInput();
+            await handleSendInput();
         }
     };
 
     const refButton = useRef<HTMLDivElement>(null)
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
     useAutoScroll(messages, refButton)
 
     return (
@@ -41,16 +46,20 @@ function ConversationalChatView() {
         overflow-hidden
         ">
             <div
-                className="  w-full max-w-4xl h-screen flex flex-col  overflow-hidden ">
+                className="  w-full max-w-6xl h-screen flex flex-col  overflow-hidden ">
                 <div className="flex-1 p-4 overflow-y-auto">
 
                     {messages.map((message: ChatMessageProps) => (
                         <ChatBubble
                             key={message.id}
                             role={message.role}
-                            content={message.content} id={0}
+                            content={message.content}
+                            id={0}
                         ></ChatBubble>
                     ))}
+
+                    {isLoading && <p>Llamando a los traductores...</p>}
+
                     <div ref={refButton}></div>
                 </div>
                 <div className="p-4 border-t flex flex-row justify-center items-center">
