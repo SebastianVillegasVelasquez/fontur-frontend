@@ -33,3 +33,18 @@ README.md
 .idea
 .vscode
 .DS_Store
+
+# Exclude test files
+**/*.test.js
+**/*.test.jsx
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.js
+**/*.spec.jsx
+**/*.spec.ts
+**/*.spec.tsx
+
+# Exclude test directories and coverage reports
+**/__tests__/
+**/__mocks__/
+coverage/
