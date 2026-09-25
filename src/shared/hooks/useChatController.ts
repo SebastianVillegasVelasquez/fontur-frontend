@@ -1,24 +1,45 @@
 import {useState} from "react";
-import type {ChatMessageProps} from "@/shared/types/chat.ts";
-import {buildMockMessages} from "@/features/conversational-chat/types/mockConversation.ts";
+import type {ChatMessageProps, PromptRequest, PromptResponse} from "@/shared/types/chat.ts";
+import {apiClient} from "@/shared/lib/apiClient.ts";
 
 export const useChatController = (url: string) => {
 
-    const [messages, setMessages] = useState<ChatMessageProps[]>(buildMockMessages())
+    const [messages, setMessages] = useState<ChatMessageProps[]>([])
     const [isLoading, setIsLoading] = useState<boolean>(false)
 
-    const sendMessage = (message: string): void => {
+    const sendMessage = async (message: string): Promise<void> => {
+        setIsLoading(true)
 
         setMessages((prev) => [...prev,
-            {id: 1000, role: 'user', content: message}
+            {id: Date.now(), role: 'user', content: message}
         ])
+
+        const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+        await delay(3000)
+
+        const request: PromptRequest = {
+            query: message,
+            top_k: 5
+        }
+
+        try {
+
+            const response = await apiClient.post<PromptResponse>(url, request)
+            setMessages((prev) => [...prev,
+                {id: Date.now(), role: 'assistant', content: response.data.response}
+            ])
+
+        } catch (error) {
+
+            console.error(error)
+
+        } finally {
+            setIsLoading(false)
+        }
+
     }
 
-    const updateIsLoading = (flag: boolean) => {
-        setIsLoading(flag)
-    }
 
-
-    return {messages, sendMessage, isLoading, updateIsLoading}
+    return {messages, sendMessage, isLoading}
 
 }
