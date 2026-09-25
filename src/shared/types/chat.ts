@@ -1,14 +1,16 @@
-interface PromptRequest {
+export interface PromptRequest {
     query: string;
     top_k?: number;
 }
 
-interface PromptResponse{
+export interface PromptResponse {
     response: string;
 }
 
-export interface ChatMessage{
+
+export interface ChatMessageProps {
     id: number
     role: 'user' | 'assistant';
     content: string;
 }
+
