@@ -1,5 +1,5 @@
 import type {ChatMessageProps} from "@/shared/types/chat.ts";
-import mateoAvatar from "@/assets/mateo-circular.avif";
+import defaultIcon from "@/assets/default-icon.png";
 import type {JSX} from "react";
 
 export function ChatBubble({role, content}: ChatMessageProps): JSX.Element {
@@ -34,7 +34,7 @@ function AssistantMessage({content}: { content: string }) {
             <div className="flex shrink-0 w-10 h-10 mr-3 rounded-full border-2 border-[#2A2119] overflow-hidden">
                 <img
                     className="w-full h-full object-cover"
-                    src={mateoAvatar}
+                    src={defaultIcon}
                     alt=""
                 />
             </div>

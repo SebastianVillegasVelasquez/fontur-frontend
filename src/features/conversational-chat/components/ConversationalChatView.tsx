@@ -4,9 +4,10 @@ import type {ChatMessageProps} from '@/shared/types/chat.ts'
 import {ChatBubble} from "@/shared/components/ChatBubble.tsx";
 import {useAutoScroll} from "@/shared/hooks/useAutoScroll.ts";
 import {useChatController} from "@/shared/hooks/useChatController.ts";
-import muelleDia from "@/assets/muelle-fondo-dia.avif";
+import muelleDia from "@/assets/fondo-sol.avif";
 import {TiArrowRight} from "react-icons/ti";
 import {SuggestionButton} from "@/shared/components/SuggestionButton.tsx";
+import defaultIcon from "@/assets/default-icon.png";
 
 
 function ConversationalChatView() {
@@ -16,7 +17,7 @@ function ConversationalChatView() {
 
     // TODO
     //This "guia" variable must be data came from backend, it is just testing
-    const guia = "Mateo"
+    const guia = "Tutor académico de turismo de Colombia"
 
     const handleSendInput = async (): Promise<void> => {
 
@@ -64,14 +65,14 @@ function ConversationalChatView() {
 
                         <div className="flex w-15 h-15 ml-6 mt-2 rounded-full border-black border-2 overflow-hidden">
                             <img className="w-full h-full object-cover"
-                                 src="src/assets/mateo-circular.avif"
+                                 src={defaultIcon}
                                  alt="imagen tipo perfil de mateo"
                             />
                         </div>
 
                         <div className="flex">
                             <div className="px-3 pt-2">
-                                <p className="font-bold italic text-2xl">{guia}, tu guía</p>
+                                <p className="font-bold italic text-2xl">{guia}</p>
                                 <span className="text-[14px]">Asistente del programa PCTUR / fontur</span>
                             </div>
 
@@ -119,7 +120,7 @@ function ConversationalChatView() {
                             value={userInput}
                             onChange={(event) => setUserInput(event.target.value)}
                             className="border-2 border-black bg-white w-full p-3 rounded-lg "
-                            placeholder={`Pregúntale a ${guia}...`}
+                            placeholder={`Pregúntale a algo al tutor...`}
                             type="text"/>
                     </div>
 
@@ -133,7 +134,8 @@ function ConversationalChatView() {
                     </div>
                 </div>
                 <div className="w-full flex justify-center items-center mb-1">
-                    <p className="text-[12px]">Los resultados generados por IA pueden contener errores. Verifica la información antes de tomar decisiones.</p>
+                    <p className="text-[12px]">Los resultados generados por IA pueden contener errores. Verifica la
+                        información antes de tomar decisiones.</p>
                 </div>
             </div>
 
