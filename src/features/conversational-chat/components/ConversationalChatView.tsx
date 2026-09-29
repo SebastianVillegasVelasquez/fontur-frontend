@@ -56,24 +56,24 @@ function ConversationalChatView() {
             <div className="absolute inset-0 bg-black/10"/>
 
             <div
-                className="w-full max-w-4xl h-screen flex flex-col z-10 bg-[#FFFDF7] overflow-hidden border-r-2 border-l-2 border-[#2A2119]
+                className="w-full max-w-5xl h-screen h-dvh flex flex-col z-10 bg-[#FFFDF7] overflow-hidden border-r-2 border-l-2 border-[#2A2119] text-[15px]
                  shadow-[-10px_0_3px_-3px_rgba(0,0,0,0.3),10px_0_3px_-3px_rgba(0,0,0,0.3)]
                  ">
-                <div className="w-full max-w-4xl h-25 flex flex-row items-center justify-between">
+                <div className="w-full max-w-5xl min-h-14 sm:h-25 flex flex-row items-center justify-between py-2 sm:py-0">
 
-                    <div className="flex flex-row">
+                    <div className="flex flex-row items-center min-w-0 flex-1">
 
-                        <div className="flex w-15 h-15 ml-6 mt-2 rounded-full border-black border-2 overflow-hidden">
+                        <div className="flex shrink-0 w-11 h-11 sm:w-15 sm:h-15 ml-3 sm:ml-6 mt-1 sm:mt-2 rounded-full border-black border-2 overflow-hidden">
                             <img className="w-full h-full object-cover"
                                  src={defaultIcon}
                                  alt="imagen tipo perfil de mateo"
                             />
                         </div>
 
-                        <div className="flex">
-                            <div className="px-3 pt-2">
-                                <p className="font-bold italic text-2xl">{guia}</p>
-                                <span className="text-[14px]">Asistente del programa PCTUR / fontur</span>
+                        <div className="flex min-w-0">
+                            <div className="px-2 sm:px-3 pt-1 sm:pt-2 min-w-0">
+                                <p className="font-bold italic text-base sm:text-2xl leading-tight">{guia}</p>
+                                <span className="text-[11px] sm:text-[14px]">Asistente del programa PCTUR / fontur</span>
                             </div>
 
                         </div>
@@ -81,8 +81,8 @@ function ConversationalChatView() {
                     </div>
 
 
-                    <div className="flex mr-7 p-2 border-2 border-black rounded-3xl bg-[#FFC629]">
-                        <p className="text-[13px] font-bold pr-2 pl-2">Componente 4 • Inglés</p>
+                    <div className="flex shrink-0 mr-3 sm:mr-7 p-1.5 sm:p-2 border-2 border-black rounded-3xl bg-[#FFC629]">
+                        <p className="text-[11px] sm:text-[13px] font-bold px-1 sm:px-2 whitespace-nowrap">Componente 4 • Inglés</p>
                     </div>
                 </div>
 
@@ -105,14 +105,14 @@ function ConversationalChatView() {
                     <div ref={refButton}></div>
                 </div>
 
-                <div className="ml-5 mb-3 span">
+                <div className="ml-3 sm:ml-5 mb-3 flex flex-wrap gap-y-2">
                     <SuggestionButton content="Practicar despedidas"/>
                     <SuggestionButton content="¿Cómo deletreo mi nombre?"/>
                     <SuggestionButton content="Presentar a un compañero"/>
                 </div>
                 <hr className="border-t-2 border-dashed border-[#E3C98A]"/>
 
-                <div className="p-4 flex flex-row justify-center items-center mx-1">
+                <div className="px-3 py-3 sm:p-4 flex flex-row justify-center items-center mx-1">
                     <div className="flex-1">
                         <input
 
@@ -133,8 +133,8 @@ function ConversationalChatView() {
                         </button>
                     </div>
                 </div>
-                <div className="w-full flex justify-center items-center mb-1">
-                    <p className="text-[12px]">Los resultados generados por IA pueden contener errores. Verifica la
+                <div className="w-full flex justify-center items-center mb-1 px-3">
+                    <p className="text-[11px] sm:text-[12px] text-center">Los resultados generados por IA pueden contener errores. Verifica la
                         información antes de tomar decisiones.</p>
                 </div>
             </div>
