@@ -32,7 +32,11 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
+          build-args: |
+            VITE_BASE_PATH=/agente/
+            VITE_API_BASE_URL=/agente/api/v1
           context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+

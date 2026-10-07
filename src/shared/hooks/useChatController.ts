@@ -39,9 +39,6 @@ export const useChatController = (url: string) => {
             {id: Date.now(), role: 'user', content: message}
         ])
 
-        const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-        await delay(3000)
-
         const request: PromptRequest = {
             query: message,
             top_k: 5

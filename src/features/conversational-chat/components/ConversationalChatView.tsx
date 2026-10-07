@@ -13,7 +13,7 @@ import defaultIcon from "@/assets/default-icon.png";
 function ConversationalChatView() {
     const [userInput, setUserInput] = useState<string>("")
 
-    const {messages, sendMessage, isLoading} = useChatController("/api/v1/rag")
+    const {messages, sendMessage, isLoading} = useChatController(`${import.meta.env.VITE_API_BASE_URL}/rag`)
 
     // TODO
     //This "guia" variable must be data came from backend, it is just testing
