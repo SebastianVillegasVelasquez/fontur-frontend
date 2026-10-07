@@ -82,7 +82,7 @@ function ConversationalChatView() {
 
 
                     <div className="flex shrink-0 mr-3 sm:mr-7 p-1.5 sm:p-2 border-2 border-black rounded-3xl bg-[#FFC629]">
-                        <p className="text-[11px] sm:text-[13px] font-bold px-1 sm:px-2 whitespace-nowrap">Componente 4 • Inglés</p>
+                        <p className="text-[11px] sm:text-[13px] font-bold px-1 sm:px-2 whitespace-nowrap">Inglés para el turismo</p>
                     </div>
                 </div>
 
