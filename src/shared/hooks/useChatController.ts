@@ -3,33 +3,7 @@ import type {ChatMessageProps, PromptRequest} from "@/shared/types/chat.ts";
 
 export const useChatController = (url: string) => {
 
-    const [messages, setMessages] = useState<ChatMessageProps[]>([
-        {
-            id: 1,
-            role: 'user',
-            content: '¡Hola! ¿Podrías explicarme qué es React?'
-        },
-        {
-            id: 2,
-            role: 'assistant',
-            content: '¡Hola! React es una biblioteca de JavaScript de código abierto desarrollada por Meta para construir interfaces de usuario interactivas basadas en componentes.'
-        },
-        {
-            id: 3,
-            role: 'user',
-            content: '¿Y qué es un Hook como useState?'
-        },
-        {
-            id: 4,
-            role: 'assistant',
-            content: '`useState` es un Hook que te permite añadir estado a componentes funcionales de React, devolviendo el valor actual y una función para actualizarlo.'
-        },
-        {
-            id: 5,
-            role: 'user',
-            content: '¡Excelente, muchas gracias por la explicación!'
-        }
-    ])
+    const [messages, setMessages] = useState<ChatMessageProps[]>([])
     const [isLoading, setIsLoading] = useState<boolean>(false)
 
     const sendMessage = async (message: string): Promise<void> => {
