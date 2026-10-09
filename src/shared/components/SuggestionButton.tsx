@@ -9,7 +9,7 @@ export const SuggestionButton = ({content}: SuggestionButtonProps): JSX.Element 
 
     return (
         <button
-            className={"bg-[#FFFDF7] p-2 mr-2 border-2 border-black rounded-3xl hover:cursor-pointer hover:bg-[#FFC629]"}
+            className={"bg-[#FFFDF7] py-1 px-1.5 mr-2 border border-[#2A2119] rounded-3xl hover:cursor-pointer hover:bg-[#FFC629] text-sm"}
 
             onClick={() => makeSuggestion()}
         >
