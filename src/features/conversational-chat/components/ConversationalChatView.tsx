@@ -53,10 +53,10 @@ function ConversationalChatView() {
             style={{backgroundImage: `url(${muelleDia})`}}
             className="min-h-screen w-full bg-no-repeat bg-cover bg-center flex flex-col items-center justify-center overflow-hidden"
         >
-            <div className="absolute inset-0 bg-black/10"/>
+            <div className="absolute min-h-screen inset-0 bg-black/10"/>
 
             <div
-                className="w-full max-w-5xl h-screen h-dvh flex flex-col z-10 bg-[#FFFDF7] overflow-hidden border-r-2 border-l-2 border-[#2A2119] text-[15px]
+                className="w-full max-w-5xl h-screen flex flex-col z-10 bg-[#FFFDF7] overflow-hidden border-r-2 border-l-2 border-[#2A2119] text-[15px]
                  shadow-[-10px_0_3px_-3px_rgba(0,0,0,0.3),10px_0_3px_-3px_rgba(0,0,0,0.3)]
                  ">
                 <div className="w-full max-w-5xl min-h-14 sm:h-25 flex flex-row items-center justify-between py-2 sm:py-0">
