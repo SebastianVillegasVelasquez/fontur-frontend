@@ -1,0 +1,2 @@
+# Runs eslint --fix and prettier only on staged files (see "lint-staged" in package.json)
+pnpm lint-staged
