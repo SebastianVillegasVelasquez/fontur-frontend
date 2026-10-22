@@ -1,8 +1,8 @@
-import {useState} from "react";
-import ConversationalChatView from "@/features/conversational-chat/components/ConversationalChatView.tsx";
-import type {LabConfig} from "@/features/conversational-chat/lab/types/lab-config.ts";
-import {ConfigPanel} from "@/features/conversational-chat/lab/components/ConfigPanel.tsx";
-import {GoSidebarExpand, GoSidebarCollapse} from "react-icons/go";
+import { useState } from 'react'
+import ConversationalChatView from '@/features/conversational-chat/components/ConversationalChatView.tsx'
+import { ConfigPanel } from '@/features/conversational-chat/lab/components/ConfigPanel.tsx'
+import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go'
+import { useCatalog } from '@/features/conversational-chat/lab/hooks/useCatalog.ts'
 
 /**
  * Root layout for the lab view. Renders the chat alongside a collapsible config panel.
@@ -14,48 +14,50 @@ import {GoSidebarExpand, GoSidebarCollapse} from "react-icons/go";
  * overlay (`absolute bg-black/10`) that ConversationalChatView renders internally.
  */
 export const ChatLab = () => {
-    const [isPanelOpen, setIsPanelOpen] = useState<boolean>(true)
-    // TODO: wire setConfig to onChange callbacks from ConfigPanel once lab logic is implemented
-    const [config, setConfig] = useState<LabConfig>({
-        chunk_overlap: [0, 100, 200],
-        chunk_size: [256, 1024, 2048],
-        query: "",
-        strategy: ["recursive", "sentence", "simple"],
-        top_k: 0
-    })
+  const [isPanelOpen, setIsPanelOpen] = useState<boolean>(true)
+  const { data: catalog, isPending, isError, refetch } = useCatalog()
 
-    return (
-        <div className="h-screen overflow-hidden relative">
+  return (
+    <div className="h-screen overflow-hidden relative">
+      <div
+        className={`absolute inset-0 transition-all duration-300 ${
+          isPanelOpen ? 'hidden sm:block sm:right-82.5' : ''
+        }`}
+      >
+        <ConversationalChatView />
+      </div>
 
-            <div className={`absolute inset-0 transition-all duration-300 ${
-                isPanelOpen
-                    ? 'hidden sm:block sm:right-[330px]'
-                    : ''
-            }`}>
-                <ConversationalChatView/>
-            </div>
+      <div className="fixed right-2 top-2 z-30">
+        <button
+          type="button"
+          className="text-xl bg-[#FFFDF7] border-2 border-[#2A2119] rounded-lg p-1.5 shadow-sm hover:bg-yellow-50 transition-colors mt-2"
+          onClick={() => setIsPanelOpen((prev) => !prev)}
+          aria-expanded={isPanelOpen}
+          aria-controls="config-panel"
+        >
+          {isPanelOpen ? <GoSidebarCollapse /> : <GoSidebarExpand />}
+        </button>
+      </div>
 
-            <div className="fixed right-2 top-2 z-30">
-                <button
-                    type="button"
-                    className="text-xl bg-[#FFFDF7] border-2 border-[#2A2119] rounded-lg p-1.5 shadow-sm hover:bg-yellow-50 transition-colors mt-2"
-                    onClick={() => setIsPanelOpen(prev => !prev)}
-                    aria-expanded={isPanelOpen}
-                    aria-controls="config-panel"
-                >
-                    {isPanelOpen ? <GoSidebarCollapse/> : <GoSidebarExpand/>}
-                </button>
-            </div>
-
-            <div
-                id="config-panel"
-                className={`fixed top-0 right-0 h-full z-20 flex flex-col w-full sm:w-[330px] bg-[#FFFDF7] border-l-2 border-[#2A2119] overflow-y-auto transition-transform duration-300 ${
-                    isPanelOpen ? 'translate-x-0' : 'translate-x-full'
-                }`}
-            >
-                <ConfigPanel config={config}/>
-            </div>
-
-        </div>
-    )
+      <div
+        id="config-panel"
+        className={`fixed top-0 right-0 h-full z-20 flex flex-col w-full sm:w-82.5 bg-[#FFFDF7] border-l-2 border-[#2A2119] overflow-y-auto transition-transform duration-300 ${
+          isPanelOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        {isPending && (
+          <p className="p-4 text-sm text-gray-600">Cargando catálogo de configuración…</p>
+        )}
+        {isError && (
+          <div className="p-4 text-sm text-red-700 flex h-screen justify-center items-center">
+            No se pudo cargar el catálogo.{' '}
+            <button type="button" className="underline font-bold" onClick={() => refetch()}>
+              Reintentar
+            </button>
+          </div>
+        )}
+        {catalog && <ConfigPanel catalog={catalog} />}
+      </div>
+    </div>
+  )
 }
