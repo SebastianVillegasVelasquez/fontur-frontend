@@ -4,6 +4,7 @@ import type {
 } from '@/features/conversational-chat/lab/types/catalog-types.ts'
 import { StrategyField } from '@/features/conversational-chat/lab/components/StrategyField.tsx'
 import { ChunkingParameters } from '@/features/conversational-chat/lab/components/ChunkingParameters.tsx'
+import { TextAreaFeedBack } from '@/features/conversational-chat/lab/components/TextAreaFeedback.tsx'
 import type { Dispatch, SetStateAction } from 'react'
 import { useState } from 'react'
 
@@ -92,6 +93,17 @@ export const ConfigPanel = ({ catalog }: { catalog: CatalogDOMVisualized }) => {
                 </span>
               </p>
             </div>
+          </div>
+        </div>
+        <div className="w-full bg-[#FFE3A3] border-t-2 border-dashed ">
+          <TextAreaFeedBack />
+          <div className="px-4 pb-4 flex justify-end">
+            <button
+              type="button"
+              className="px-4 py-2 border-2 border-black rounded-2xl font-bold text-[14px] bg-[#FFC629] hover:bg-yellow-400 transition-colors"
+            >
+              Enviar comentario
+            </button>
           </div>
         </div>
       </aside>
