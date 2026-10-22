@@ -1,4 +1,4 @@
-import { catalogQueryOptions } from '@/features/conversational-chat/lab/api/catalog.ts'
+import { catalogQueryOptions } from '@/features/conversational-chat/lab/api/catalog-api.ts'
 import { useQuery } from '@tanstack/react-query'
 import type {
   CatalogAttributes,
@@ -8,7 +8,7 @@ import type {
 export const useCatalog = () =>
   useQuery({
     ...catalogQueryOptions,
-    select: (catalog) => getDataToVisualize(catalog.data),
+    select: (catalog) => getDataToVisualize(catalog),
   })
 
 /** Deduplicate Strategy/chunk_size/chunk_overlap from all items in the catalog to populate the selectors. */
@@ -20,14 +20,16 @@ const getDataToVisualize = (data: Array<CatalogAttributes>): CatalogDOMVisualize
 
   data.forEach((item) => {
     strategySet.add(item.strategy)
-    chunkSizeSet.add(item.chunk_size)
-    chunkOverlapSet.add(item.chunk_overlap)
+    if (item.chunk_size !== null) chunkSizeSet.add(item.chunk_size)
+    if (item.chunk_overlap !== null) chunkOverlapSet.add(item.chunk_overlap)
     strategyDescriptions[item.strategy] = item.description
   })
 
   return {
-    strategies: [...strategySet],
-    strategyDescriptions,
+    strategies: {
+      strategyName: [...strategySet],
+      strategyDescription: strategyDescriptions,
+    },
     chunkSizes: [...chunkSizeSet],
     chunkOverlaps: [...chunkOverlapSet],
   }
