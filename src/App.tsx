@@ -1,12 +1,11 @@
-import ConversationalChatView from "@/features/conversational-chat/components/ConversationalChatView.tsx";
+import { ChatLab } from '@/features/conversational-chat/lab/components/ChatLab.tsx'
 
 function App() {
-
-    return (
-        <>
-            <ConversationalChatView/>
-        </>
-    )
+  return (
+    <>
+      <ChatLab />
+    </>
+  )
 }
 
 export default App

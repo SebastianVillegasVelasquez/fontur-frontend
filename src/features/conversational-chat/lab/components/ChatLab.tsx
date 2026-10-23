@@ -5,7 +5,6 @@ import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go'
 import { useCatalog } from '@/features/conversational-chat/lab/hooks/useCatalog.ts'
 import type { LabConfigRequest } from '@/features/conversational-chat/lab/types/catalog-types.ts'
 import { useChatController } from '@/shared/hooks/useChatController'
-import { makeFieldUpdater } from '@/shared/utils/fieldUpdater.ts'
 
 /**
  * Root layout for the lab view. Renders the chat alongside a collapsible config panel.
@@ -80,7 +79,9 @@ export const ChatLab = () => {
           <ConfigPanel
             catalog={catalog}
             rawCatalog={rawCatalog ?? []}
-            callback={makeFieldUpdater(setLabRequest)}
+            callback={(field) => (value) => {
+              setLabRequest((prev) => ({ ...prev, [field]: value }))
+            }}
           />
         )}
       </div>
