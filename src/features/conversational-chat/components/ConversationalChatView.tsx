@@ -91,8 +91,6 @@ function ConversationalChatView({
             ></ChatBubble>
           ))}
 
-          {/*{isLoading && <p>Llamando a los traductores...</p>}*/}
-
           <div ref={refButton}></div>
         </div>
 
