@@ -3,6 +3,9 @@ import ConversationalChatView from '@/features/conversational-chat/components/Co
 import { ConfigPanel } from '@/features/conversational-chat/lab/components/ConfigPanel.tsx'
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go'
 import { useCatalog } from '@/features/conversational-chat/lab/hooks/useCatalog.ts'
+import type { LabConfigRequest } from '@/features/conversational-chat/lab/types/catalog-types.ts'
+import { useChatController } from '@/shared/hooks/useChatController'
+import { makeFieldUpdater } from '@/shared/utils/fieldUpdater.ts'
 
 /**
  * Root layout for the lab view. Renders the chat alongside a collapsible config panel.
@@ -15,7 +18,24 @@ import { useCatalog } from '@/features/conversational-chat/lab/hooks/useCatalog.
  */
 export const ChatLab = () => {
   const [isPanelOpen, setIsPanelOpen] = useState<boolean>(true)
-  const { data: catalog, isPending, isError, refetch } = useCatalog()
+  const { catalog, rawCatalog, isPending, isError, refetch } = useCatalog()
+  const [labRequest, setLabRequest] = useState<LabConfigRequest>({
+    query: '',
+    strategy_name: 'sentence',
+    chunk_size: 1024,
+    chunk_overlap: 200,
+  })
+  const { messages, sendMessage } = useChatController(
+    `${import.meta.env.VITE_API_BASE_URL}/lab/evaluation`,
+  )
+
+  async function handleMakeRequest(query: string): Promise<void> {
+    const updatedRequest = { ...labRequest, query }
+
+    setLabRequest(updatedRequest)
+
+    await sendMessage(updatedRequest)
+  }
 
   return (
     <div className="h-screen overflow-hidden relative">
@@ -24,7 +44,7 @@ export const ChatLab = () => {
           isPanelOpen ? 'hidden sm:block sm:right-82.5' : ''
         }`}
       >
-        <ConversationalChatView />
+        <ConversationalChatView sendRequestCallback={handleMakeRequest} messages={messages} />
       </div>
 
       <div className="fixed right-2 top-2 z-30">
@@ -56,7 +76,13 @@ export const ChatLab = () => {
             </button>
           </div>
         )}
-        {catalog && <ConfigPanel catalog={catalog} />}
+        {catalog && (
+          <ConfigPanel
+            catalog={catalog}
+            rawCatalog={rawCatalog ?? []}
+            callback={makeFieldUpdater(setLabRequest)}
+          />
+        )}
       </div>
     </div>
   )
