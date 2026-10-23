@@ -1,57 +1,40 @@
-import {useState} from "react";
-import type {ChatMessageProps, PromptRequest} from "@/shared/types/chat.ts";
+import { useState } from 'react'
+import type { ChatMessageProps } from '@/shared/types/chat.ts'
+import type { LabConfigRequest } from '@/features/conversational-chat/lab/types/catalog-types.ts'
 
 export const useChatController = (url: string) => {
+  const [messages, setMessages] = useState<ChatMessageProps[]>([])
+  const [isLoading, setIsLoading] = useState<boolean>(false)
 
-    const [messages, setMessages] = useState<ChatMessageProps[]>([])
-    const [isLoading, setIsLoading] = useState<boolean>(false)
+  const sendMessage = async (request: LabConfigRequest): Promise<void> => {
+    setIsLoading(true)
 
-    const sendMessage = async (message: string): Promise<void> => {
-        setIsLoading(true)
+    setMessages((prev) => [...prev, { id: Date.now(), role: 'user', content: request.query }])
 
-        setMessages((prev) => [...prev,
-            {id: Date.now(), role: 'user', content: message}
-        ])
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+      })
 
-        const request: PromptRequest = {
-            query: message,
-            top_k: 5
-        }
+      const reader = response.body!.getReader()
+      const decoder = new TextDecoder()
 
-        try {
+      while (true) {
+        const { done, value } = await reader.read()
 
-            const response = await fetch(url, {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(request)
-            })
+        if (done) break
 
-            const reader = response.body!.getReader()
-            const decoder = new TextDecoder()
-
-            while (true) {
-                const {done, value} = await reader.read()
-
-                if (done) break;
-
-                const chunk = decoder.decode(value, {stream: true})
-                setMessages((prev) => [...prev,
-                    {id: Date.now(), role: 'assistant', content: chunk}
-                ])
-            }
-
-
-        } catch (error) {
-
-            console.error(error)
-
-        } finally {
-            setIsLoading(false)
-        }
-
+        const chunk = decoder.decode(value, { stream: true })
+        setMessages((prev) => [...prev, { id: Date.now(), role: 'assistant', content: chunk }])
+      }
+    } catch (error) {
+      console.error(error)
+    } finally {
+      setIsLoading(false)
     }
+  }
 
-
-    return {messages, sendMessage, isLoading}
-
+  return { messages, sendMessage, isLoading }
 }
