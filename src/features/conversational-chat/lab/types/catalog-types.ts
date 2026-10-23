@@ -13,12 +13,14 @@ export interface CatalogStrategyType {
 
 export interface CatalogDOMVisualized {
   strategies: CatalogStrategyType
-  chunkSizes: Array<number>
-  chunkOverlaps: Array<number>
 }
 
 export interface LabConfigOptions {
-  strategyName: string
-  chunkSize: number
-  chunkOverlap: number
+  strategy_name: string
+  chunk_size: number | null
+  chunk_overlap: number | null
+}
+
+export interface LabConfigRequest extends LabConfigOptions {
+  query: string
 }
