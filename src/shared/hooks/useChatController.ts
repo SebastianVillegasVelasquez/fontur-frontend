@@ -24,6 +24,9 @@ export const useChatController = (url: string) => {
         body: JSON.stringify(request),
       })
 
+      if (!response.ok) throw new Error(`Server error: ${response.status}`)
+      if (!response.body) throw new Error('The server sent an empty response')
+
       const reader = response.body!.getReader()
       const decoder = new TextDecoder()
 
