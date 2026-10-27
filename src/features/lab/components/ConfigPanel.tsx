@@ -2,11 +2,11 @@ import type {
   CatalogAttributes,
   CatalogDOMVisualized,
   LabConfigOptions,
-} from '@/features/conversational-chat/lab/types/catalog-types.ts'
-import { StrategyField } from '@/features/conversational-chat/lab/components/StrategyField.tsx'
-import { ChunkingParameters } from '@/features/conversational-chat/lab/components/ChunkingParameters.tsx'
-import { TextAreaFeedBack } from '@/features/conversational-chat/lab/components/TextAreaFeedback.tsx'
-import { getOptionsForStrategy } from '@/features/conversational-chat/lab/utils/catalogOptions.ts'
+} from '@/features/lab/types/catalog-types.ts'
+import { StrategyField } from '@/features/lab/components/StrategyField.tsx'
+import { ChunkingParameters } from '@/features/lab/components/ChunkingParameters.tsx'
+import { TextAreaFeedBack } from '@/features/lab/components/TextAreaFeedback.tsx'
+import { getOptionsForStrategy } from '@/features/lab/utils/catalogOptions.ts'
 import type { FieldUpdater } from '@/shared/utils/fieldUpdater.ts'
 import { makeFieldUpdater } from '@/shared/utils/fieldUpdater.ts'
 import { useMemo, useState } from 'react'

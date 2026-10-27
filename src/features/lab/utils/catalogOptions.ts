@@ -1,4 +1,4 @@
-import type { CatalogAttributes } from '@/features/conversational-chat/lab/types/catalog-types.ts'
+import type { CatalogAttributes } from '@/features/lab/types/catalog-types.ts'
 
 /** Unique chunk_size/chunk_overlap values offered by the catalog for a given strategy. */
 export function getOptionsForStrategy(

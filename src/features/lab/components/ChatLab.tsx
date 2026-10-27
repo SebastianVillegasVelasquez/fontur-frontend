@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import ConversationalChatView from '@/features/conversational-chat/components/ConversationalChatView.tsx'
-import { ConfigPanel } from '@/features/conversational-chat/lab/components/ConfigPanel.tsx'
+import { ConfigPanel } from '@/features/lab/components/ConfigPanel.tsx'
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go'
-import { useCatalog } from '@/features/conversational-chat/lab/hooks/useCatalog.ts'
-import type { LabConfigRequest } from '@/features/conversational-chat/lab/types/catalog-types.ts'
-import { useChatController } from '@/shared/hooks/useChatController'
+import { useCatalog } from '@/features/lab/hooks/useCatalog.ts'
+import type { LabConfigRequest } from '@/features/lab/types/catalog-types.ts'
+import { useChatController } from '@/shared/hooks/useChatController.ts'
 
 /**
  * Root layout for the lab view. Renders the chat alongside a collapsible config panel.

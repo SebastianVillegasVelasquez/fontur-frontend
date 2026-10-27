@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ChatMessageProps } from '@/shared/types/chat.ts'
-import type { LabConfigRequest } from '@/features/conversational-chat/lab/types/catalog-types.ts'
+import type { LabConfigRequest } from '@/features/lab/types/catalog-types.ts'
 
 export const useChatController = (url: string) => {
   const [messages, setMessages] = useState<ChatMessageProps[]>([])
