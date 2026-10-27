@@ -2,11 +2,29 @@ import type { ChatMessageProps } from '@/shared/types/chat.ts'
 import defaultIcon from '@/assets/default-icon.png'
 import type { JSX } from 'react'
 
-export function ChatBubble({ role, content }: ChatMessageProps): JSX.Element {
+export function ChatBubble({
+  role,
+  content,
+  isPending = false,
+}: ChatMessageProps & { isPending?: boolean }): JSX.Element {
   return role === 'user' ? (
     <UserMessage content={content} />
   ) : (
-    <AssistantMessage content={content} />
+    <AssistantMessage content={content} isPending={isPending} />
+  )
+}
+
+function TypingDots() {
+  return (
+    <div className="flex items-center gap-1 h-6" role="status" aria-label="Cargando mensaje">
+      {[0, 150, 300].map((delay) => (
+        <span
+          key={delay}
+          className="w-2 h-2 rounded-full bg-[#2A2119] animate-bounce"
+          style={{ animationDelay: `${delay}ms` }}
+        />
+      ))}
+    </div>
   )
 }
 
@@ -21,14 +39,14 @@ function UserMessage({ content }: { content: string }) {
   )
 }
 
-function AssistantMessage({ content }: { content: string }) {
+function AssistantMessage({ content, isPending }: { content: string; isPending: boolean }) {
   return (
     <div className="flex items-start justify-start ml-2 sm:ml-4 mb-1">
       <div className="flex shrink-0 w-9 h-9 sm:w-10 sm:h-10 mr-2 sm:mr-3 rounded-full border-2 border-[#2A2119] overflow-hidden">
         <img className="w-full h-full object-cover" src={defaultIcon} alt="" />
       </div>
       <div className="max-w-[80%] sm:max-w-[75%] p-3 rounded-tl-sm rounded-2xl border-2 border-[#2A2119] bg-white">
-        <p>{content}</p>
+        {isPending ? <TypingDots /> : <p>{content}</p>}
       </div>
     </div>
   )
