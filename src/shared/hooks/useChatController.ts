@@ -9,7 +9,13 @@ export const useChatController = (url: string) => {
   const sendMessage = async (request: LabConfigRequest): Promise<void> => {
     setIsLoading(true)
 
-    setMessages((prev) => [...prev, { id: Date.now(), role: 'user', content: request.query }])
+    const assistantMessageId = crypto.randomUUID()
+
+    setMessages((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), role: 'user', content: request.query },
+      { id: assistantMessageId, role: 'assistant', content: '' },
+    ])
 
     try {
       const response = await fetch(url, {
@@ -27,7 +33,12 @@ export const useChatController = (url: string) => {
         if (done) break
 
         const chunk = decoder.decode(value, { stream: true })
-        setMessages((prev) => [...prev, { id: Date.now(), role: 'assistant', content: chunk }])
+
+        setMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === assistantMessageId ? { ...msg, content: msg.content + chunk } : msg,
+          ),
+        )
       }
     } catch (error) {
       console.error(error)

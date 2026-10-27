@@ -84,10 +84,10 @@ function ConversationalChatView({
         <div className="flex-1 p-4 overflow-y-auto">
           {messages.map((message: ChatMessageProps) => (
             <ChatBubble
+              id={message.id}
               key={message.id}
               role={message.role}
               content={message.content}
-              id={0}
             ></ChatBubble>
           ))}
 
