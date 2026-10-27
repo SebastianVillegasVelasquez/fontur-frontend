@@ -24,7 +24,7 @@ export const ChatLab = () => {
     chunk_size: 1024,
     chunk_overlap: 200,
   })
-  const { messages, sendMessage } = useChatController(
+  const { messages, sendMessage, isLoading } = useChatController(
     `${import.meta.env.VITE_API_BASE_URL}/lab/evaluation`,
   )
 
@@ -43,7 +43,11 @@ export const ChatLab = () => {
           isPanelOpen ? 'hidden sm:block sm:right-82.5' : ''
         }`}
       >
-        <ConversationalChatView sendRequestCallback={handleMakeRequest} messages={messages} />
+        <ConversationalChatView
+          sendRequestCallback={handleMakeRequest}
+          messages={messages}
+          isLoading={isLoading}
+        />
       </div>
 
       <div className="fixed right-2 top-2 z-30">

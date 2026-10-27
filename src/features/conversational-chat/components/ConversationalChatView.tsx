@@ -11,9 +11,11 @@ import defaultIcon from '@/assets/default-icon.png'
 function ConversationalChatView({
   sendRequestCallback,
   messages,
+  isLoading,
 }: {
   sendRequestCallback: (query: string) => Promise<void>
   messages: Array<ChatMessageProps>
+  isLoading: boolean
 }) {
   const [userInput, setUserInput] = useState<string>('')
 
@@ -88,6 +90,7 @@ function ConversationalChatView({
               key={message.id}
               role={message.role}
               content={message.content}
+              isPending={isLoading && message.role === 'assistant' && message.content === ''}
             ></ChatBubble>
           ))}
 
