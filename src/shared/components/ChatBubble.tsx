@@ -16,12 +16,12 @@ export function ChatBubble({
 
 function TypingDots() {
   return (
-    <div className="flex items-center gap-1 h-6" role="status" aria-label="Cargando mensaje">
-      {[0, 150, 300].map((delay) => (
+    <div className="flex items-center gap-1 h-5" role="status" aria-label="Cargando mensaje">
+      {[0, 200, 400].map((delay) => (
         <span
           key={delay}
-          className="w-2 h-2 rounded-full bg-[#2A2119] animate-bounce"
-          style={{ animationDelay: `${delay}ms` }}
+          className="w-1.5 h-1.5 rounded-full bg-[#2A2119] animate-pulse"
+          style={{ animationDelay: `${delay}ms`, animationDuration: '1.2s' }}
         />
       ))}
     </div>
