@@ -1,4 +1,4 @@
-import { ChatLab } from '@/features/conversational-chat/lab/components/ChatLab.tsx'
+import { ChatLab } from '@/features/lab/components/ChatLab.tsx'
 
 function App() {
   return (

@@ -11,9 +11,11 @@ import defaultIcon from '@/assets/default-icon.png'
 function ConversationalChatView({
   sendRequestCallback,
   messages,
+  isLoading,
 }: {
   sendRequestCallback: (query: string) => Promise<void>
   messages: Array<ChatMessageProps>
+  isLoading: boolean
 }) {
   const [userInput, setUserInput] = useState<string>('')
 
@@ -46,7 +48,7 @@ function ConversationalChatView({
       <div className="absolute min-h-screen inset-0 bg-black/10" />
 
       <div
-        className="w-full max-w-5xl h-screen flex flex-col z-10 bg-[#FFFDF7] overflow-hidden border-r-2 border-l-2 border-[#2A2119] text-[15px]
+        className="w-full max-w-5xl lg:max-w-4xl min-[1700px]:max-w-5xl h-screen flex flex-col z-10 bg-[#FFFDF7] overflow-hidden border-r-2 border-l-2 border-[#2A2119] text-[15px]
                  shadow-[-10px_0_3px_-3px_rgba(0,0,0,0.3),10px_0_3px_-3px_rgba(0,0,0,0.3)]
                  "
       >
@@ -84,10 +86,11 @@ function ConversationalChatView({
         <div className="flex-1 p-4 overflow-y-auto">
           {messages.map((message: ChatMessageProps) => (
             <ChatBubble
+              id={message.id}
               key={message.id}
               role={message.role}
               content={message.content}
-              id={0}
+              isPending={isLoading && message.role === 'assistant' && message.content === ''}
             ></ChatBubble>
           ))}
 

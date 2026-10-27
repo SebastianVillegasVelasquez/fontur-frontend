@@ -1,5 +1,5 @@
 export interface ChatMessageProps {
-  id: number
+  id: string
   role: 'user' | 'assistant'
   content: string
 }

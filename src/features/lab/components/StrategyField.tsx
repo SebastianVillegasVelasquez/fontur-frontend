@@ -1,5 +1,5 @@
 import type { JSX } from 'react'
-import type { CatalogStrategyType } from '@/features/conversational-chat/lab/types/catalog-types.ts'
+import type { CatalogStrategyType } from '@/features/lab/types/catalog-types.ts'
 
 /**
  * Renders a vertical list of radio cards for selecting a chunking strategy.

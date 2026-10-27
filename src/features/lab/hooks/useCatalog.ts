@@ -1,10 +1,7 @@
-import { catalogQueryOptions } from '@/features/conversational-chat/lab/api/catalog-api.ts'
+import { catalogQueryOptions } from '@/features/lab/api/catalog-api.ts'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import type {
-  CatalogAttributes,
-  CatalogDOMVisualized,
-} from '@/features/conversational-chat/lab/types/catalog-types.ts'
+import type { CatalogAttributes, CatalogDOMVisualized } from '@/features/lab/types/catalog-types.ts'
 
 export const useCatalog = () => {
   const query = useQuery(catalogQueryOptions)

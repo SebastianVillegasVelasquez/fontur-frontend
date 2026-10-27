@@ -1,4 +1,4 @@
-import type { CatalogAttributes } from '@/features/conversational-chat/lab/types/catalog-types.ts'
+import type { CatalogAttributes } from '@/features/lab/types/catalog-types.ts'
 import { apiClient } from '@/shared/lib/apiClient.ts'
 import { queryOptions } from '@tanstack/react-query'
 

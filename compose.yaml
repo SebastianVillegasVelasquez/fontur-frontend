@@ -10,10 +10,9 @@ services:
         VITE_BASE_PATH: ${VITE_BASE_PATH}
 
     ports:
-      - "8080:8080"
+      - '8080:8080'
     networks:
       - fontur-network
-
 
 networks:
   fontur-network:

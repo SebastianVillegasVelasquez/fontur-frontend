@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import ConversationalChatView from '@/features/conversational-chat/components/ConversationalChatView.tsx'
-import { ConfigPanel } from '@/features/conversational-chat/lab/components/ConfigPanel.tsx'
+import { ConfigPanel } from '@/features/lab/components/ConfigPanel.tsx'
 import { GoSidebarCollapse, GoSidebarExpand } from 'react-icons/go'
-import { useCatalog } from '@/features/conversational-chat/lab/hooks/useCatalog.ts'
-import type { LabConfigRequest } from '@/features/conversational-chat/lab/types/catalog-types.ts'
-import { useChatController } from '@/shared/hooks/useChatController'
+import { useCatalog } from '@/features/lab/hooks/useCatalog.ts'
+import type { LabConfigRequest } from '@/features/lab/types/catalog-types.ts'
+import { useChatController } from '@/shared/hooks/useChatController.ts'
 
 /**
  * Root layout for the lab view. Renders the chat alongside a collapsible config panel.
@@ -24,7 +24,7 @@ export const ChatLab = () => {
     chunk_size: 1024,
     chunk_overlap: 200,
   })
-  const { messages, sendMessage } = useChatController(
+  const { messages, sendMessage, isLoading } = useChatController(
     `${import.meta.env.VITE_API_BASE_URL}/lab/evaluation`,
   )
 
@@ -43,7 +43,11 @@ export const ChatLab = () => {
           isPanelOpen ? 'hidden sm:block sm:right-82.5' : ''
         }`}
       >
-        <ConversationalChatView sendRequestCallback={handleMakeRequest} messages={messages} />
+        <ConversationalChatView
+          sendRequestCallback={handleMakeRequest}
+          messages={messages}
+          isLoading={isLoading}
+        />
       </div>
 
       <div className="fixed right-2 top-2 z-30">
