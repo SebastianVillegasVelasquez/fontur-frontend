@@ -3,13 +3,15 @@ import type {
   CatalogDOMVisualized,
   LabConfigOptions,
 } from '@/features/lab/types/catalog-types.ts'
+import type { FeedbackRequest } from '@/features/lab/types/feedback-types.ts'
+import { sendFeedback } from '@/features/lab/api/feedback-api.ts'
 import { StrategyField } from '@/features/lab/components/StrategyField.tsx'
 import { ChunkingParameters } from '@/features/lab/components/ChunkingParameters.tsx'
 import { TextAreaFeedBack } from '@/features/lab/components/TextAreaFeedback.tsx'
 import { getOptionsForStrategy } from '@/features/lab/utils/catalogOptions.ts'
 import type { FieldUpdater } from '@/shared/utils/fieldUpdater.ts'
 import { makeFieldUpdater } from '@/shared/utils/fieldUpdater.ts'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 /**
  * Sidebar panel that exposes RAG configuration controls to the user.
@@ -33,6 +35,22 @@ export const ConfigPanel = ({
     chunk_size: 1024,
     chunk_overlap: 200,
   })
+
+  const [feedback, setFeedback] = useState<Partial<FeedbackRequest>>({})
+  const [userMustCheckOption, setUserMustCheckOption] = useState(false)
+  const [isSendingFeedback, setIsSendingFeedback] = useState(false)
+  const [feedbackStatus, setFeedbackStatus] = useState<string | null>(null)
+  const [isStatusFading, setIsStatusFading] = useState(false)
+
+  useEffect(() => {
+    if (feedbackStatus === null) return
+    const fadeTimer = setTimeout(() => setIsStatusFading(true), 2000)
+    const clearTimer = setTimeout(() => setFeedbackStatus(null), 2500)
+    return () => {
+      clearTimeout(fadeTimer)
+      clearTimeout(clearTimer)
+    }
+  }, [feedbackStatus])
 
   const updateLabConfig = makeFieldUpdater(setLabConfig)
 
@@ -66,6 +84,51 @@ export const ConfigPanel = ({
     callback('strategy_name')(strategyName)
     callback('chunk_size')(nextChunkSize)
     callback('chunk_overlap')(nextChunkOverlap)
+  }
+
+  function handleFeedbackChange(next: Partial<FeedbackRequest>) {
+    setFeedback(next)
+    if (next.isUseful !== undefined) setUserMustCheckOption(false)
+  }
+
+  function showFeedbackStatus(message: string) {
+    setIsStatusFading(false)
+    setFeedbackStatus(message)
+  }
+
+  async function handleSubmitFeedback() {
+    if (feedback.isUseful === undefined) {
+      setUserMustCheckOption(true)
+      return
+    }
+
+    const selected = rawCatalog.find(
+      (item) =>
+        item.strategy === labConfig.strategy_name &&
+        item.chunk_size === labConfig.chunk_size &&
+        item.chunk_overlap === labConfig.chunk_overlap,
+    )
+    if (!selected) {
+      showFeedbackStatus('No se encontró la configuración activa en el catálogo.')
+      return
+    }
+
+    setIsSendingFeedback(true)
+    setFeedbackStatus(null)
+    try {
+      await sendFeedback({
+        id: selected.id,
+        isUseful: feedback.isUseful,
+        feedbackText: feedback.feedbackText?.trim() || undefined,
+      })
+      setFeedback({})
+      showFeedbackStatus('¡Gracias por tu comentario!')
+    } catch (e) {
+      console.error(e)
+      showFeedbackStatus('No se pudo enviar el comentario. Intenta de nuevo.')
+    } finally {
+      setIsSendingFeedback(false)
+    }
   }
 
   return (
@@ -139,9 +202,21 @@ export const ConfigPanel = ({
           </div>
         </div>
         <div className="w-full bg-[#FFE3A3] border-t-2 border-dashed ">
-          <TextAreaFeedBack />
-          <div className="px-4 pb-4 flex justify-end">
+          <TextAreaFeedBack
+            value={feedback}
+            onChange={handleFeedbackChange}
+            userMustCheckOption={userMustCheckOption}
+          />
+          <div className="px-4 pb-4 flex items-center justify-between gap-2">
+            <p
+              role="status"
+              className={`text-[12px] text-gray-700 transition-opacity duration-500 ${isStatusFading ? 'opacity-0' : 'opacity-100'}`}
+            >
+              {feedbackStatus}
+            </p>
             <button
+              onClick={() => handleSubmitFeedback()}
+              disabled={isSendingFeedback}
               type="button"
               className="px-4 py-2 border-2 border-black rounded-2xl font-bold text-[14px] bg-[#FFC629] hover:bg-yellow-400 transition-colors"
             >
