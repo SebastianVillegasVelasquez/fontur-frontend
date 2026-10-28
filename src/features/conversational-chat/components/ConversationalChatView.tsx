@@ -51,9 +51,9 @@ function ConversationalChatView({
                  shadow-[-10px_0_3px_-3px_rgba(0,0,0,0.3),10px_0_3px_-3px_rgba(0,0,0,0.3)]
                  "
       >
-        <div className="w-full max-w-5xl min-h-14 sm:h-25 flex flex-row items-center justify-between py-2 sm:py-0">
+        <div className="w-full max-w-5xl min-h-12 sm:min-h-16 flex flex-row items-center justify-between gap-2 py-1.5 sm:py-2">
           <div className="flex flex-row items-center min-w-0 flex-1">
-            <div className="flex shrink-0 w-11 h-11 sm:w-15 sm:h-15 ml-3 sm:ml-6 mt-1 sm:mt-2 rounded-full border-black border-2 overflow-hidden">
+            <div className="flex shrink-0 w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 ml-3 sm:ml-5 rounded-full border-black border-2 overflow-hidden">
               <img
                 className="w-full h-full object-cover"
                 src={defaultIcon}
@@ -62,25 +62,25 @@ function ConversationalChatView({
             </div>
 
             <div className="flex min-w-0">
-              <div className="px-2 sm:px-3 pt-1 sm:pt-2 min-w-0">
-                <p className="font-bold italic text-base sm:text-2xl leading-tight">
+              <div className="px-2 sm:px-3 min-w-0">
+                <p className="font-bold italic text-sm sm:text-lg lg:text-xl leading-tight">
                   Tutor académico de turismo de Colombia
                 </p>
-                <span className="text-[11px] sm:text-[14px]">
+                <span className="text-[10px] sm:text-xs lg:text-[13px]">
                   Asistente del programa PCTUR / fontur
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex shrink-0 mr-3 sm:mr-7 p-1.5 sm:p-2 border-2 border-black rounded-3xl bg-[#FFC629]">
-            <p className="text-[11px] sm:text-[13px] font-bold px-1 sm:px-2 whitespace-nowrap">
+          <div className="flex shrink-0 mr-3 sm:mr-5 py-1 px-1.5 sm:py-1.5 border-2 border-black rounded-3xl bg-[#FFC629]">
+            <p className="text-[10px] sm:text-xs font-bold px-1 sm:px-2 whitespace-nowrap">
               Inglés para el turismo
             </p>
           </div>
         </div>
 
-        <hr className="border-t-2 border-dashed border-[#E3C98A] mt-2" />
+        <hr className="border-t-2 border-dashed border-[#E3C98A]" />
 
         <div className="flex-1 p-4 overflow-y-auto">
           {messages.map((message: ChatMessageProps) => (
