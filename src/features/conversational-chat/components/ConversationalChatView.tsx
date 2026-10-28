@@ -5,7 +5,6 @@ import { ChatBubble } from '@/shared/components/ChatBubble.tsx'
 import { useAutoScroll } from '@/shared/hooks/useAutoScroll.ts'
 import muelleDia from '@/assets/fondo-sol.avif'
 import { TiArrowRight } from 'react-icons/ti'
-import { SuggestionButton } from '@/shared/components/SuggestionButton.tsx'
 import defaultIcon from '@/assets/default-icon.png'
 
 function ConversationalChatView({
@@ -97,11 +96,6 @@ function ConversationalChatView({
           <div ref={refButton}></div>
         </div>
 
-        <div className="ml-3 sm:ml-5 mb-3 flex flex-wrap gap-y-2">
-          <SuggestionButton content="Practicar despedidas" />
-          <SuggestionButton content="¿Cómo deletreo mi nombre?" />
-          <SuggestionButton content="Presentar a un compañero" />
-        </div>
         <hr className="border-t-2 border-dashed border-[#E3C98A]" />
 
         <div className="px-3 py-3 sm:p-4 flex flex-row justify-center items-center mx-1">
