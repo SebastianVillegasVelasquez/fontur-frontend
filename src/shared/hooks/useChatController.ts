@@ -1,19 +1,18 @@
 import { useState } from 'react'
 import type { ChatMessageProps } from '@/shared/types/chat.ts'
-import type { LabConfigRequest } from '@/features/lab/types/catalog-types.ts'
 
 export const useChatController = (url: string) => {
   const [messages, setMessages] = useState<ChatMessageProps[]>([])
   const [isLoading, setIsLoading] = useState<boolean>(false)
 
-  const sendMessage = async (request: LabConfigRequest): Promise<void> => {
+  const sendMessage = async (query: string): Promise<void> => {
     setIsLoading(true)
 
     const assistantMessageId = crypto.randomUUID()
 
     setMessages((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), role: 'user', content: request.query },
+      { id: crypto.randomUUID(), role: 'user', content: query },
       { id: assistantMessageId, role: 'assistant', content: '' },
     ])
 
@@ -21,7 +20,7 @@ export const useChatController = (url: string) => {
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(request),
+        body: JSON.stringify({ query }),
       })
 
       if (!response.ok) throw new Error(`Server error: ${response.status}`)
