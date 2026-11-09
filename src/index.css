@@ -6,14 +6,50 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-vinotinto: #962d46;
-  --color-blanco-calido: #f5f2ee;
-  --color-azul-institucional: #3c4797;
-  --color-azul-andino: #0093d0;
-  --color-verde-selva: #6cb33f;
-  --color-terracota: #e1134f;
-  --color-dorado-solar: #ffc425;
-  --color-magenta-enlace: #a21984;
+  /* Backgrounds */
+  --color-canvas: #f5f4f0; /* general app background */
+  --color-surface: #ffffff; /* cards, sidebar, header */
+  --color-surface-subtle: #faf9f6; /* internal boxes (responses, files) */
+  --color-surface-hover: #f1f0eb; /* nav and row hover */
+
+  /* Borders */
+  --color-line: #e3e1da; /* card borders */
+  --color-line-subtle: #efede7; /* row separators */
+  --color-line-strong: #d6d4cc; /* button and input borders */
+
+  /* Text */
+  --color-ink: #1a1a17; /* primary text and primary button */
+  --color-ink-secondary: #3e3d38; /* menu items */
+  --color-ink-body: #33322d; /* chunk text */
+  --color-ink-muted: #5f5e57; /* labels and secondary text */
+
+  /* Accent */
+  --color-accent: #0b6e69;
+  --color-accent-hover: #084f4b;
+  --color-accent-subtle: #e1f1f0;
+
+  /* States: text over its -subtle background */
+  --color-success: #1e6b45;
+  --color-success-subtle: #e6f4ec;
+  --color-warning: #7a4e00;
+  --color-warning-subtle: #fff1d1;
+  --color-warning-line: #f0d9a0;
+  --color-warning-surface: #fffbf0;
+  --color-danger: #a32015;
+  --color-danger-subtle: #fdecea;
+  --color-neutral: #4a4943;
+  --color-neutral-subtle: #efeee9;
+
+  /* Data visualization */
+  --color-score-high: #cfe7e4; /* ≥ 0.85 */
+  --color-score-mid: #eaf4f3; /* 0.75–0.85 */
+  --color-score-low: #fbe4e0; /* below threshold */
+  --color-progress-track: #d9e9e8;
+  --color-highlight: #ffe7a3; /* overlapped text in chunks */
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 @theme inline {
