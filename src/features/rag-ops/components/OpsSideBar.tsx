@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router'
-import sections from '@/features/rag-ops/config/sections.ts'
+import sidebarSections from '@/features/rag-ops/config/sidebar-sections.ts'
+import type { NavSection } from '@/features/rag-ops/types/sidebar-nav-sections.ts'
 
 const OpsSideBar = () => {
   return (
@@ -18,20 +19,20 @@ const OpsSideBar = () => {
       </div>
 
       <nav aria-label="Navegación de RAG Ops" className="flex-1 overflow-y-auto px-3 pb-4">
-        {sections.map(({ id, title, links }) => (
-          <section key={id} aria-labelledby={`nav-${id}`} className="mt-4">
+        {sidebarSections.map(({ id, title, links }: NavSection) => (
+          <div key={id} className="mt-4">
             <h2
               id={`nav-${id}`}
               className="px-2 pb-2 text-[11px] font-medium uppercase tracking-wider text-ink-muted"
             >
               {title}
             </h2>
-            <ul className="flex flex-col gap-0.5">
+            <ul aria-labelledby={`nav-${id}`} className="flex flex-col gap-0.5">
               {links.map(({ to, label, end }) => (
                 <li key={to}>
                   <NavLink
                     to={to}
-                    end={end}
+                    end={end ?? false}
                     className={({ isActive }) =>
                       `flex items-center rounded-lg px-2.5 py-2 text-sm transition-colors ${
                         isActive
@@ -45,7 +46,7 @@ const OpsSideBar = () => {
                 </li>
               ))}
             </ul>
-          </section>
+          </div>
         ))}
       </nav>
     </aside>

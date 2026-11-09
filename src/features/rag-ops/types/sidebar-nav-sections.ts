@@ -1,11 +1,11 @@
 export interface NavSection {
   id: string
   title: string
-  links: Array<Link>
+  links: Array<NavItem>
 }
 
-interface Link {
+export interface NavItem {
   to: string
   label: string
-  end: boolean
+  end?: boolean
 }
