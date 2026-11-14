@@ -1,6 +1,7 @@
 import type { ChatMessageProps } from '@/shared/types/chat.ts'
 import defaultIcon from '@/assets/default-icon.png'
 import type { JSX } from 'react'
+import { MarkdownContent } from '@/shared/components/MarkdownContent.tsx'
 
 export function ChatBubble({
   role,
@@ -46,7 +47,7 @@ function AssistantMessage({ content, isPending }: { content: string; isPending: 
         <img className="w-full h-full object-cover" src={defaultIcon} alt="" />
       </div>
       <div className="max-w-[80%] sm:max-w-[75%] p-3 rounded-tl-sm rounded-2xl border-2 border-[#2A2119] bg-white">
-        {isPending ? <TypingDots /> : <p>{content}</p>}
+        {isPending ? <TypingDots /> : <MarkdownContent content={content} />}
       </div>
     </div>
   )
