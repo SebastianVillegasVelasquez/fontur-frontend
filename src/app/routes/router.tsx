@@ -8,7 +8,7 @@ const basename = import.meta.env.VITE_BASE_PATH.replace(/\/$/, '')
 
 export const router = createBrowserRouter(
   [
-    { path: '/', element: <Navigate to="/ops" replace /> },
+    { path: '/', element: <Navigate to="/chat" replace /> },
     {
       path: '/ops',
       element: <OpsLayout />,
