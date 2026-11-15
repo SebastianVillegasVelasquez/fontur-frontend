@@ -112,6 +112,7 @@ function ConversationalChatView({
 
           <div className="flex ml-2">
             <button
+              disabled={isLoading}
               onClick={() => handleUserInput()}
               className="hover:cursor-pointer border-2 border-black text-black p-2 bg-[#ffc524] rounded-md hover:opacity-75"
             >

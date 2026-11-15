@@ -20,7 +20,7 @@ export const useChatController = (url: string) => {
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query }),
+        body: JSON.stringify(query),
       })
 
       if (!response.ok) throw new Error(`Server error: ${response.status}`)
