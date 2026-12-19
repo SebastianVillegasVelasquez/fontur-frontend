@@ -64,10 +64,10 @@ function ConversationalChatView({
             <div className="flex min-w-0">
               <div className="px-2 sm:px-3 min-w-0">
                 <p className="font-bold italic text-sm sm:text-lg lg:text-xl leading-tight">
-                  Tutor académico de turismo de Colombia
+                  Profe virtual
                 </p>
                 <span className="text-[10px] sm:text-xs lg:text-[13px]">
-                  Asistente del programa PCTUR / fontur
+                  Asistentes del programa PCTUR / fontur
                 </span>
               </div>
             </div>

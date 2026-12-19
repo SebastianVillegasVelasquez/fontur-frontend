@@ -2,7 +2,7 @@ services:
   frontend:
     container_name: 'fontur-frontend'
     env_file:
-      - .env.production
+      - .env
     build:
       context: .
       args:
