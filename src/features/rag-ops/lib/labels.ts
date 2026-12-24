@@ -13,6 +13,25 @@ export const JOB_STATUS: Record<JobStatus, Label> = {
   cancelled: { tone: 'neutral', label: 'Cancelado' },
 }
 
+export const DOCUMENT_STATUS: Record<Schemas['IngestionDocumentResponse']['status'], Label> = {
+  pending: { tone: 'neutral', label: 'Pendiente' },
+  indexed: { tone: 'success', label: 'Indexado' },
+  unchanged: { tone: 'neutral', label: 'Sin cambios' },
+  deleted: { tone: 'neutral', label: 'Eliminado' },
+  skipped: { tone: 'warning', label: 'Omitido' },
+  failed: { tone: 'danger', label: 'Falló' },
+}
+
+export const CHANGE: Record<
+  NonNullable<Schemas['IngestionDocumentResponse']['change_type']>,
+  string
+> = {
+  new: 'Nuevo',
+  modified: 'Modificado',
+  unchanged: 'Sin cambios',
+  deleted: 'Ya no está en la carpeta',
+}
+
 export const HEALTH: Record<Schemas['IndexHealthCheck']['status'], Label> = {
   ok: { tone: 'success', label: 'Sano' },
   warning: { tone: 'warning', label: 'Con alertas' },
