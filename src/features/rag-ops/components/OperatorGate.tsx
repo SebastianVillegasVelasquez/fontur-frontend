@@ -5,8 +5,7 @@ import { setOperatorKey, useOperatorKey } from '@/features/rag-ops/api/operator-
 import { FormError } from '@/features/rag-ops/components/ui.tsx'
 
 const MESSAGE = {
-  wrong: 'La clave no es correcta.',
-  'not-configured': 'El servidor no tiene una clave configurada (OPS_API_KEY).',
+  wrong: 'Clave incorrecta.',
   unreachable: 'No se pudo conectar con el servidor. Inténtalo de nuevo.',
 }
 

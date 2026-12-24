@@ -22,11 +22,18 @@ it('opens the console only with the right key', async () => {
   renderPage(<OperatorGate>consola</OperatorGate>)
 
   await enter('bad')
-  expect(await screen.findByRole('alert')).toHaveTextContent('La clave no es correcta')
+  expect(await screen.findByRole('alert')).toHaveTextContent('Clave incorrecta')
   expect(getOperatorKey()).toBeNull()
 
   await enter('good')
   expect(await screen.findByText('consola')).toBeInTheDocument()
+})
+
+it('does not reveal that the server has no key', async () => {
+  fakeServer({ 'GET /session': () => [503, { detail: 'OPS_API_KEY is not configured' }] })
+  renderPage(<OperatorGate>consola</OperatorGate>)
+  await enter('any')
+  expect((await screen.findByRole('alert')).textContent).toBe('Clave incorrecta.')
 })
 
 it('asks for the key again when the server stops accepting it', async () => {
