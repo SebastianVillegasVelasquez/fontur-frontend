@@ -27,6 +27,8 @@
   --color-accent: #0b6e69;
   --color-accent-hover: #084f4b;
   --color-accent-subtle: #e1f1f0;
+  /* shadcn takes over --color-accent below, so the brand colour has its own name */
+  --color-brand: #0b6e69;
 
   /* States: text over its -subtle background */
   --color-success: #1e6b45;
