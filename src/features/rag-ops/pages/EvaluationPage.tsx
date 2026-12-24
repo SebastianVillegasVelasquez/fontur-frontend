@@ -71,7 +71,7 @@ function NewEvaluation() {
     <Card title="Nueva evaluación">
       <form onSubmit={submit} className="flex flex-col gap-4 p-4">
         <p className="text-sm text-ink-body">
-          Cada configuración responde las preguntas de referencia y otro modelo califica las
+          Cada configuración responde las preguntas de referencia y el modelo del chat califica las
           respuestas.
         </p>
         <ConfigurationPicker
@@ -138,7 +138,7 @@ function Comparison({ runs }: { runs: Evaluation[] }) {
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-ink">
           <TableHead
-            columns={['Configuración', ...METRIC_NAMES, 'Decisión', 'Preguntas', 'Evaluación']}
+            columns={['Configuración', 'Decisión', ...METRIC_NAMES, 'Preguntas', 'Evaluación']}
           />
           <tbody>
             {latest.map((run) => (
@@ -149,6 +149,9 @@ function Comparison({ runs }: { runs: Evaluation[] }) {
                     {run.is_production && <Badge tone="brand">Producción</Badge>}
                   </span>
                 </Cell>
+                <Cell>
+                  <GateBadge gate={run.gate} />
+                </Cell>
                 {run.metrics.map((metric) => (
                   <Cell key={metric.key} className="whitespace-nowrap tabular-nums">
                     {formatScore(metric.value)}
@@ -157,9 +160,6 @@ function Comparison({ runs }: { runs: Evaluation[] }) {
                     )}
                   </Cell>
                 ))}
-                <Cell>
-                  <GateBadge gate={run.gate} />
-                </Cell>
                 <Cell className="tabular-nums">{formatInt(run.answered_count)}</Cell>
                 <Cell>
                   <RunLink run={run} />

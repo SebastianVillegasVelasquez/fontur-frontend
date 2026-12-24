@@ -1,12 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { setOperatorKey } from '@/features/rag-ops/api/operator-key.ts'
-import { useConfigurations, useIndexHealth } from '@/features/rag-ops/api/queries.ts'
+import { useConfigurations, useIndexHealth, useJobs } from '@/features/rag-ops/api/queries.ts'
 import { Badge } from '@/features/rag-ops/components/ui.tsx'
 import { DASH } from '@/features/rag-ops/lib/format.ts'
 import { HEALTH } from '@/features/rag-ops/lib/labels.ts'
 
 /** Foot of the side bar: which index answers the students, and the exit. */
 export function ProductionIndex() {
+  // Watches the jobs from every page, so the console is refreshed when one ends.
+  useJobs(5)
   const production = useConfigurations().data?.find((item) => item.is_production)
   const health = useIndexHealth().data
   const queryClient = useQueryClient()
