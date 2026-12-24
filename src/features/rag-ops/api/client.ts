@@ -43,7 +43,7 @@ export async function checkOperatorKey(key: string) {
     return 'ok'
   } catch (error) {
     const status = errorStatus(error)
-    // 503: the server has no key. The visitor must not learn that.
+    // Older servers answer 503 when they have no key. The visitor must not learn that.
     return status === 401 || status === 503 ? 'wrong' : 'unreachable'
   }
 }

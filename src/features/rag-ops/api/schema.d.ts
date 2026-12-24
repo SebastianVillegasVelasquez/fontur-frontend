@@ -1312,15 +1312,6 @@ export interface operations {
           'application/json': components['schemas']['DetailResponse']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['DetailResponse']
-        }
-      }
     }
   }
   answer_query_api_v1_rag_post: {
@@ -1385,15 +1376,6 @@ export interface operations {
       }
       /** @description An ingestion is running. */
       409: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['DetailResponse']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -1492,15 +1474,6 @@ export interface operations {
           'application/json': components['schemas']['DetailResponse']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['DetailResponse']
-        }
-      }
     }
   }
   save_feedback_api_v1_lab_feedback_post: {
@@ -1572,15 +1545,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -1625,15 +1589,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -1701,15 +1656,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -1761,15 +1707,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -1832,15 +1769,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -1915,15 +1843,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -1991,15 +1910,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -2040,15 +1950,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -2105,15 +2006,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -2190,15 +2082,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -2261,15 +2144,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -2325,15 +2199,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -2412,15 +2277,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -2479,15 +2335,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -2528,15 +2375,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -2586,15 +2424,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -2662,15 +2491,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -2729,15 +2549,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -2789,15 +2600,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -2872,15 +2674,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -2948,15 +2741,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -2997,15 +2781,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
@@ -3062,15 +2837,6 @@ export interface operations {
           'application/problem+json': components['schemas']['Problem']
         }
       }
-      /** @description The server has no operator key. */
-      503: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
       /** @description Error. */
       default: {
         headers: {
@@ -3111,15 +2877,6 @@ export interface operations {
       }
       /** @description Invalid parameters. */
       422: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/problem+json': components['schemas']['Problem']
-        }
-      }
-      /** @description The server has no operator key. */
-      503: {
         headers: {
           [name: string]: unknown
         }
