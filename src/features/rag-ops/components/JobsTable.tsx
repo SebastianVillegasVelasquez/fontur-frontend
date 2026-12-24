@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { Job } from '@/features/rag-ops/api/queries.ts'
 import { Badge, Cell, TableHead } from '@/features/rag-ops/components/ui.tsx'
 import {
@@ -40,7 +41,11 @@ export function JobsTable({ jobs }: { jobs: Job[] }) {
         <tbody>
           {jobs.map((job) => (
             <tr key={job.id} className="border-b border-line-subtle last:border-0">
-              <Cell className="font-mono text-[13px]">{jobCode(job.id)}</Cell>
+              <Cell className="font-mono text-[13px]">
+                <Link to={`/ops/ingestion/${job.id}`} className="underline underline-offset-2">
+                  {jobCode(job.id)}
+                </Link>
+              </Cell>
               <Cell>{jobSource(job)}</Cell>
               <Cell className="font-mono text-[13px]">
                 {job.configuration_ids.length === 1

@@ -80,6 +80,45 @@ export function useEvaluations() {
   return query
 }
 
+export const useSource = () =>
+  useQuery({
+    queryKey: ['ops', 'source'],
+    queryFn: () => get<Schemas['SourceResponse']>('/source'),
+  })
+
+export function useJob(id: number) {
+  const query = useQuery({
+    queryKey: ['ops', 'job', id],
+    queryFn: () => get<Job>(`/ingestion-jobs/${id}`),
+    refetchInterval: ({ state }) => (state.data && isActive(state.data) ? POLL_MS : false),
+  })
+  useRefreshWhenDone(query.data ? isActive(query.data) : false)
+  return query
+}
+
+export type DocumentStatus = Schemas['IngestionDocumentResponse']['status']
+export const PAGE_SIZE = 50
+
+export const useJobDocuments = (
+  id: number,
+  { status, offset, isLive }: { status: DocumentStatus | ''; offset: number; isLive: boolean },
+) =>
+  useQuery({
+    queryKey: ['ops', 'job', id, 'documents', status, offset],
+    queryFn: () =>
+      get<Schemas['IngestionDocumentPage']>(`/ingestion-jobs/${id}/documents`, {
+        status: status || undefined,
+        offset,
+        limit: PAGE_SIZE,
+      }),
+    placeholderData: keepPreviousData,
+    refetchInterval: isLive ? POLL_MS : false,
+  })
+
+/** Asks for a new job, or for a change in one, and returns it. */
+export const useJobAction = <TBody = void>(url: string) =>
+  useOpsMutation(async (body: TBody) => (await opsClient.post<Job>(url, body ?? undefined)).data)
+
 /** A change that makes every figure of the console stale. */
 export function useOpsMutation<TData, TVariables = void>(
   mutationFn: (variables: TVariables) => Promise<TData>,
