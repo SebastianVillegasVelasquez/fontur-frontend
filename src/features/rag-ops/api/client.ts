@@ -43,7 +43,7 @@ export async function checkOperatorKey(key: string) {
     return 'ok'
   } catch (error) {
     const status = errorStatus(error)
-    if (status === 401) return 'wrong'
-    return status === 503 ? 'not-configured' : 'unreachable'
+    // 503: the server has no key. The visitor must not learn that.
+    return status === 401 || status === 503 ? 'wrong' : 'unreachable'
   }
 }
