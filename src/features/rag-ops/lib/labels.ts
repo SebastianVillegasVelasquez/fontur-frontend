@@ -45,6 +45,12 @@ export const METRIC: Record<Schemas['MetricResult']['key'], string> = {
   context_recall: 'Context recall',
 }
 
+export const GATE: Record<NonNullable<Schemas['EvaluationResponse']['gate']>, Label> = {
+  pass: { tone: 'success', label: 'Apto' },
+  review: { tone: 'warning', label: 'Revisar' },
+  fail: { tone: 'danger', label: 'No apto' },
+}
+
 const ERRORS: Record<string, string> = {
   empty_source: 'La carpeta de datos del servidor está vacía o no existe. El índice no cambió.',
   interrupted: 'El servidor se reinició durante el trabajo.',
@@ -60,6 +66,7 @@ const ERRORS: Record<string, string> = {
 export const errorText = (code: string | null) =>
   code === null ? null : (ERRORS[code] ?? 'Error inesperado.')
 
+export const runCode = (id: number) => `run-${id}`
 export const jobCode = (id: number) => `ING-${String(id).padStart(4, '0')}`
 
 export function jobSource(job: Pick<Job, 'kind' | 'document_id'>): string {

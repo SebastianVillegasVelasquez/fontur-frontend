@@ -1,12 +1,8 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import type { Schemas } from '@/features/rag-ops/api/client.ts'
-import {
-  isActive,
-  useEvaluations,
-  useJobs,
-  useSummary,
-  type TimeWindow,
-} from '@/features/rag-ops/api/queries.ts'
+import { hasResults, useEvaluations } from '@/features/rag-ops/api/evaluations.ts'
+import { isActive, useJobs, useSummary, type TimeWindow } from '@/features/rag-ops/api/queries.ts'
 import { IndexHealthCard } from '@/features/rag-ops/components/IndexHealthCard.tsx'
 import { JobsTable } from '@/features/rag-ops/components/JobsTable.tsx'
 import { MetricTiles } from '@/features/rag-ops/components/MetricTiles.tsx'
@@ -28,6 +24,7 @@ import {
   formatPercent,
   formatRelative,
 } from '@/features/rag-ops/lib/format.ts'
+import { runCode } from '@/features/rag-ops/lib/labels.ts'
 
 const WINDOWS: Record<TimeWindow, string> = {
   '24h': 'últimas 24 horas',
@@ -125,17 +122,17 @@ function Usage({ summary }: { summary: Schemas['OpsSummary'] }) {
 
 function LatestEvaluation() {
   const { data, error, refetch } = useEvaluations()
-  const latest = data?.find(
-    (run) => run.is_production && ['completed', 'completed_with_errors'].includes(run.status),
-  )
+  const latest = data?.find((run) => run.is_production && hasResults(run))
   return (
     <Card
       title="Última evaluación del índice en producción"
       action={
         latest && (
           <span className="text-xs text-ink-muted">
-            run-{latest.id} · {formatInt(latest.answered_count)} preguntas ·{' '}
-            {formatRelative(latest.created_at)}
+            <Link to={`/ops/evaluation/${latest.id}`} className="underline underline-offset-2">
+              {runCode(latest.id)}
+            </Link>{' '}
+            · {formatInt(latest.answered_count)} preguntas · {formatRelative(latest.created_at)}
           </span>
         )
       }
