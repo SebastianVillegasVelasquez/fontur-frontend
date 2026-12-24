@@ -1,4 +1,5 @@
 import type { Schemas } from '@/features/rag-ops/api/client.ts'
+import type { Evaluation } from '@/features/rag-ops/api/evaluations.ts'
 import type { Job } from '@/features/rag-ops/api/queries.ts'
 
 export const configurations: Schemas['ConfigurationSummary'][] = [
@@ -43,5 +44,29 @@ export const makeJob = (changes: Partial<Job> = {}): Job => ({
     unchanged: 0,
     deleted: 0,
   },
+  ...changes,
+})
+
+export const makeRun = (changes: Partial<Evaluation> = {}): Evaluation => ({
+  id: 1,
+  status: 'completed',
+  cancel_requested: false,
+  configuration_id: 'recursive-256-20',
+  is_production: true,
+  dataset_version: 'abc',
+  question_count: 30,
+  answered_count: 30,
+  incomplete_count: 0,
+  below_threshold_count: 0,
+  judge_model: 'llm',
+  created_at: '2026-12-23T12:00:00Z',
+  started_at: '2026-12-23T12:00:00Z',
+  finished_at: '2026-12-23T12:30:00Z',
+  error_code: null,
+  error_message: null,
+  metrics: [
+    { key: 'faithfulness', value: 0.9, previous_value: null, threshold: 0.85, passed: true },
+  ],
+  gate: 'pass',
   ...changes,
 })

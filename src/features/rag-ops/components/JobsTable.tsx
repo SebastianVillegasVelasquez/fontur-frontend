@@ -41,13 +41,13 @@ export function JobsTable({ jobs }: { jobs: Job[] }) {
         <tbody>
           {jobs.map((job) => (
             <tr key={job.id} className="border-b border-line-subtle last:border-0">
-              <Cell className="font-mono text-[13px]">
+              <Cell className="font-mono text-[13px] whitespace-nowrap">
                 <Link to={`/ops/ingestion/${job.id}`} className="underline underline-offset-2">
                   {jobCode(job.id)}
                 </Link>
               </Cell>
               <Cell>{jobSource(job)}</Cell>
-              <Cell className="font-mono text-[13px]">
+              <Cell className="font-mono text-[13px] whitespace-nowrap">
                 {job.configuration_ids.length === 1
                   ? job.configuration_ids[0]
                   : `${job.configuration_ids.length} configuraciones`}

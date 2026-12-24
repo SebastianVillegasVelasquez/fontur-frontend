@@ -12,12 +12,12 @@ export type TimeWindow = Schemas['OpsSummary']['window']
 export type Job = Schemas['IngestionJobResponse']
 export type JobStatus = Job['status']
 
-const POLL_MS = 2_000
+export const POLL_MS = 2_000
 
 export const isActive = (item: { status: JobStatus }) =>
   item.status === 'queued' || item.status === 'running'
 
-const get = async <T>(url: string, params?: object) =>
+export const get = async <T>(url: string, params?: object) =>
   (await opsClient.get<T>(url, { params })).data
 
 /** Work that ended may have changed any figure, so everything is read again. */
@@ -69,16 +69,6 @@ export function useJobs(limit: number) {
 
 export const useStartReconciliation = () =>
   useOpsMutation(async () => (await opsClient.post<Job>('/index-health/reconciliations')).data)
-
-export function useEvaluations() {
-  const query = useQuery({
-    queryKey: ['ops', 'evaluations'],
-    queryFn: () => get<Schemas['EvaluationResponse'][]>('/evaluations', { limit: 500 }),
-    refetchInterval: ({ state }) => (state.data?.some(isActive) ? POLL_MS : false),
-  })
-  useRefreshWhenDone(query.data?.some(isActive) ?? false)
-  return query
-}
 
 export const useSource = () =>
   useQuery({
