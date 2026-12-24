@@ -47,3 +47,12 @@ it('warns about the calls to the model before evaluating', async () => {
     question_limit: 3,
   })
 })
+
+it('warns when the trend joins runs with different questions', async () => {
+  fakeServer({
+    'GET /configurations': () => [200, configurations],
+    'GET /evaluations': () => [200, [makeRun({ id: 2, question_count: 1 }), makeRun({ id: 1 })]],
+  })
+  renderPage(<EvaluationPage />)
+  expect(await screen.findByText(/no usaron las mismas preguntas/)).toBeInTheDocument()
+})

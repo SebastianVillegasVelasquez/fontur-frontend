@@ -128,11 +128,20 @@ const RunLink = ({ run }: { run: Evaluation }) => (
   </Link>
 )
 
+function UnevenWarning({ runs }: { runs: Evaluation[] }) {
+  const sets = new Set(runs.map((run) => `${run.dataset_version} ${run.question_count}`))
+  if (sets.size < 2) return null
+  return (
+    <p className="border-t border-line px-4 py-3 text-xs text-warning">
+      Estas evaluaciones no usaron las mismas preguntas, así que sus notas no son comparables entre
+      sí.
+    </p>
+  )
+}
+
 function Comparison({ runs }: { runs: Evaluation[] }) {
   const latest = latestByConfiguration(runs)
   if (latest.length === 0) return <Note>Todavía no hay evaluaciones terminadas.</Note>
-  const isUneven =
-    new Set(latest.map((run) => `${run.dataset_version} ${run.question_count}`)).size > 1
   return (
     <>
       <div className="overflow-x-auto">
@@ -169,12 +178,7 @@ function Comparison({ runs }: { runs: Evaluation[] }) {
           </tbody>
         </table>
       </div>
-      {isUneven && (
-        <p className="border-t border-line px-4 py-3 text-xs text-warning">
-          Estas evaluaciones no usaron las mismas preguntas, así que sus notas no son comparables
-          entre sí.
-        </p>
-      )}
+      <UnevenWarning runs={latest} />
     </>
   )
 }
@@ -207,23 +211,26 @@ function Trend({ runs }: { runs: Evaluation[] }) {
       {series.length < 2 ? (
         <Note>Hacen falta al menos dos evaluaciones de la misma configuración.</Note>
       ) : (
-        <div className="grid gap-6 p-4 lg:grid-cols-2">
-          {series[0]!.metrics.map(({ key, threshold }) => (
-            <TrendChart
-              key={key}
-              title={`${METRIC[key]} (umbral ${formatScore(threshold)})`}
-              kind="line"
-              max={1}
-              threshold={threshold}
-              format={formatScore}
-              points={series.map((run) => ({
-                label: runCode(run.id),
-                detail: `${runCode(run.id)}, ${formatInt(run.answered_count)} preguntas`,
-                value: run.metrics.find((metric) => metric.key === key)?.value ?? null,
-              }))}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid gap-6 p-4 lg:grid-cols-2">
+            {series[0]!.metrics.map(({ key, threshold }) => (
+              <TrendChart
+                key={key}
+                title={`${METRIC[key]} (umbral ${formatScore(threshold)})`}
+                kind="line"
+                max={1}
+                threshold={threshold}
+                format={formatScore}
+                points={series.map((run) => ({
+                  label: runCode(run.id),
+                  detail: `${runCode(run.id)}, ${formatInt(run.answered_count)} preguntas`,
+                  value: run.metrics.find((metric) => metric.key === key)?.value ?? null,
+                }))}
+              />
+            ))}
+          </div>
+          <UnevenWarning runs={series} />
+        </>
       )}
     </Card>
   )
